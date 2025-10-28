@@ -1,0 +1,30 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+  <main class="auth-hero">
+    <div class="container auth-card-wrap">
+      <div class="auth-card" role="main" aria-labelledby="login-heading">
+        <h2 id="login-heading">Login</h2>
+        <p style="color:var(--muted)">Access your account to manage tickets.</p>
+
+        <form id="login-form" class="form" aria-describedby="login-desc">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <div id="login-error" class="error" role="alert" style="display:none"></div>
+          <div style="margin-top:12px;display:flex;align-items:center">
+            <button class="btn" type="submit">Login</button>
+            <a href="/auth/signup" style="margin-left:12px">Signup</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <img src="/assets/circle.svg" alt="decorative circle" class="decorative-circle"/>
+    <div class="hero-wave"><img src="/assets/wave.svg" alt="wave"/></div>
+  </main>
+{% endblock %}

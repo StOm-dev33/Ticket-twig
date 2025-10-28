@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  composer:
+    image: composer:2
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["composer", "install", "--no-interaction", "--no-dev"]
+
+  web:
+    image: php:8.1-apache
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - composer
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+    command: >
+      bash -lc "sed -i -e 's#/var/www/html#/var/www/html/public#g' /etc/apache2/sites-available/000-default.conf && apache2-foreground"

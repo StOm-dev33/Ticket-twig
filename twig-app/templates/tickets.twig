@@ -1,0 +1,51 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Tickets</h2>
+    </div>
+
+    <div style="margin-top:16px">
+      <form id="ticket-form" class="form">
+        <div class="field">
+          <label>Title *</label>
+          <input id="ticket-title" />
+          <div id="title-error" class="error" style="display:none">Title is required</div>
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="ticket-description"></textarea>
+        </div>
+        <div class="field">
+          <label>Status *</label>
+          <select id="ticket-status">
+            <option value="open">open</option>
+            <option value="in_progress">in_progress</option>
+            <option value="closed">closed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Priority</label>
+          <select id="ticket-priority">
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+          </select>
+        </div>
+        <div id="ticket-error" class="error" style="display:none"></div>
+        <div>
+          <button class="btn" id="ticket-submit" type="button">Create</button>
+          <button class="btn ghost" id="ticket-cancel" style="display:none;margin-left:12px">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <section style="margin-top:24px">
+      <div id="tickets-grid" class="tickets-grid"></div>
+      <div id="no-tickets" class="card" style="display:none">No tickets yet.</div>
+    </section>
+
+    <div id="twig-toast" class="toast" style="display:none"></div>
+  </div>
+{% endblock %}

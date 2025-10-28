@@ -1,0 +1,19 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Dashboard</h2>
+      <div>
+        <a href="/tickets" class="btn">Manage Tickets</a>
+        <button id="logout" class="btn ghost" style="margin-left:12px">Logout</button>
+      </div>
+    </div>
+
+    <section style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px">
+      <div class="card">Total tickets<br/><strong id="stat-total">0</strong></div>
+      <div class="card">Open tickets<br/><strong id="stat-open">0</strong></div>
+      <div class="card">Resolved tickets<br/><strong id="stat-resolved">0</strong></div>
+    </section>
+  </div>
+{% endblock %}

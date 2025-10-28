@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TicketApp - Twig</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="site">
+    <header class="site-header">
+      <div class="container">
+        <div class="brand">TicketApp</div>
+        <nav>
+          <a href="/auth/login" class="btn">Login</a>
+          <a href="/auth/signup" class="btn ghost">Get Started</a>
+        </nav>
+      </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+      <div class="container">© TicketApp — Twig implementation</div>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

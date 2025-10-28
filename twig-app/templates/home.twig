@@ -1,0 +1,26 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+<main class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1>Manage tickets simply and beautifully</h1>
+      <p>Track, update and resolve tickets with a consistent interface — Twig version.</p>
+      <div class="cta">
+        <a href="/auth/login" class="btn large">Login</a>
+        <a href="/auth/signup" class="btn ghost large">Get Started</a>
+      </div>
+    </div>
+    <div class="hero-decor">
+      <img src="/assets/circle.svg" alt="decorative circle" />
+    </div>
+  </div>
+  <div class="hero-wave"><img src="/assets/wave.svg" alt="wave"/></div>
+</main>
+
+<section class="container features">
+  <div class="card">Fast ticket CRUD</div>
+  <div class="card">Protected routes & auth</div>
+  <div class="card">Accessible & responsive</div>
+</section>
+{% endblock %}
